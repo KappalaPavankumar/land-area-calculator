@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Land Area Calculator</title>
+    <style>
+        /* ---------- GLOBAL ---------- */
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f6fb;
+            color: #333;
+            margin: 20px;
+        }
+        h2, h3, h4 {
+            color: #1d3c85;
+            margin-bottom: 10px;
+        }
+        p {
+            margin: 6px 0;
+        }
+        /* ---------- TABLE STYLING ---------- */
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 35px;
+            background: #fff;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+        th, td {
+            padding: 12px;
+            text-align: center;
+        }
+        th {
+            background: linear-gradient(120deg, #1d3c85, #3f79ff);
+            color: white;
+            font-weight: 600;
+        }
+        tr:nth-child(even) {
+            background: #f7f9ff;
+        }
+        tr:hover {
+            background: #e9efff;
+        }
+        /* ---------- CALCULATOR BOX ---------- */
+        .calculator {
+            flex: 1;
+            min-width: 300px;
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 18px 18px 22px;
+            margin: 18px;
+            border: 1px solid #e0e4f2;
+            box-shadow: 0 5px 16px rgba(0,0,0,0.08);
+            transition: 0.3s ease;
+        }
+        .calculator:hover {
+            transform: translateY(-3px);
+        }
+        /* ---------- FLEX CONTAINER ---------- */
+        .calc-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -18px;
+        }
+        /* ---------- LABELS & INPUTS ---------- */
+        label {
+            font-weight: 600;
+            display: block;
+            margin-top: 6px;
+            color: #333;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px 10px;
+            margin-top: 4px;
+            border-radius: 6px;
+            border: 1px solid #bfc7e6;
+            outline: none;
+            font-size: 15px;
+            background: #f9fbff;
+            box-sizing: border-box;
+        }
+        input:focus, select:focus {
+            border-color: #3f79ff;
+            box-shadow: 0 0 4px rgba(63,121,255,0.5);
+        }
+        /* ---------- BUTTON ---------- */
+        button {
+            background: linear-gradient(120deg, #1d3c85, #3f79ff);
+            border: none;
+            padding: 10px 16px;
+            color: white;
+            border-radius: 6px;
+            margin-top: 12px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.3s ease;
+            width: 100%;
+        }
+        button:hover {
+            background: linear-gradient(120deg, #0f2a63, #1f5aff);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        /* ---------- RESULT BOX ---------- */
+        .calculator p {
+            background: #eef3ff;
+            border-left: 4px solid #3f79ff;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 12px;
+            font-weight: 600;
+        }
+        /* ---------- HEADINGS DECOR ---------- */
+        .calculator h3::after,
+        .calculator h4::after {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #3f79ff;
+            margin-top: 5px;
+            border-radius: 3px;
+        }
+        h3 {
+            margin-top: 30px;
+        }
+        /* ---------- RESPONSIVE ---------- */
+        @media(max-width: 768px){
+            table {
+                font-size: 14px;
+            }
+            .calculator {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========================================================= -->
+<!--            GENERAL LAND UNIT CONVERSION TABLE             -->
+<!-- ========================================================= -->
+
+<h2>Major Land Area Unit Conversions (India)</h2>
+
+<table>
+<tr>
+    <th>Unit</th>
+    <th>Square Feet</th>
+    <th>Square Meters</th>
+    <th>Notes</th>
+</tr>
+
+<tr>
+    <td>1 Ankanam</td>
+    <td>72</td>
+    <td>6.69</td>
+    <td>Used in AP / Telangana (6 Ankanam ≈ 1 Cent)</td>
+</tr>
+
+<tr>
+    <td>1 Square Foot</td>
+    <td>1</td>
+    <td>0.0929</td>
+    <td>Base unit</td>
+</tr>
+
+<tr>
+    <td>1 Square Meter</td>
+    <td>10.764</td>
+    <td>1</td>
+    <td>SI unit</td>
+</tr>
+
+<tr>
+    <td>1 Cent</td>
+    <td>435.6</td>
+    <td>40.47</td>
+    <td>100 Cent = 1 Acre</td>
+</tr>
+
+<tr>
+    <td>1 Kunta (Guntha)</td>
+    <td>1,089</td>
+    <td>101.17</td>
+    <td>40 Kunta = 1 Acre</td>
+</tr>
+
+<tr>
+    <td>1 Ground</td>
+    <td>2,400</td>
+    <td>222.97</td>
+    <td>Tamil Nadu</td>
+</tr>
+
+<tr>
+    <td>1 Kanal</td>
+    <td>5,445</td>
+    <td>505.86</td>
+    <td>Punjab / Haryana</td>
+</tr>
+
+<tr>
+    <td>1 Marla</td>
+    <td>272.25</td>
+    <td>25.29</td>
+    <td>20 Marla = 1 Kanal</td>
+</tr>
+
+<tr>
+    <td>1 Acre</td>
+    <td>43,560</td>
+    <td>4,046.86</td>
+    <td>Standard land unit</td>
+</tr>
+
+<tr>
+    <td>1 Hectare</td>
+    <td>107,639</td>
+    <td>10,000</td>
+    <td>Metric land unit</td>
+</tr>
+</table>
+
+<!-- ========================================================= -->
+<!--                 CALCULATOR 1 : FEET                       -->
+<!-- ========================================================= -->
+
+<div class="calc-row">
+    <div class="calculator">
+        <h3>1️⃣ Area Calculator (Dimensions in Feet)</h3>
+        <label>Length (ft)</label>
+        <input type="number" id="ftLength">
+
+        <label>Width (ft)</label>
+        <input type="number" id="ftWidth">
+
+        <button onclick="calcFeet()">Calculate</button>
+
+        <p id="ftResult"></p>
+    </div>
+
+    <!-- ========================================================= -->
+    <!--                 CALCULATOR 2 : METERS                     -->
+    <!-- ========================================================= -->
+
+    <div class="calculator">
+        <h3>2️⃣ Area Calculator (Dimensions in Meters)</h3>
+        <label>Length (m)</label>
+        <input type="number" id="mLength">
+
+        <label>Width (m)</label>
+        <input type="number" id="mWidth">
+
+        <button onclick="calcMeter()">Calculate</button>
+
+        <p id="mResult"></p>
+    </div>
+</div>
+
+<!-- ========================================================= -->
+<!--              CALCULATOR 3 : UNIT CONVERTER                -->
+<!-- ========================================================= -->
+
+<div class="calc-row">
+    <div class="calculator">
+        <h3>3️⃣ Area Unit Converter</h3>
+        <label>Value</label>
+        <input type="number" id="convValue">
+
+        <label>From Unit</label>
+        <select id="fromUnit">
+            <option value="sqft">Square Feet</option>
+            <option value="sqm">Square Meter</option>
+            <option value="cent">Cent</option>
+            <option value="kunta">Kunta</option>
+            <option value="ankanam">Ankanam</option>
+            <option value="acre">Acre</option>
+        </select>
+
+        <label>To Unit</label>
+        <select id="toUnit">
+            <option value="sqft">Square Feet</option>
+            <option value="sqm">Square Meter</option>
+            <option value="cent">Cent</option>
+            <option value="kunta">Kunta</option>
+            <option value="ankanam">Ankanam</option>
+            <option value="acre">Acre</option>
+        </select>
+
+        <button onclick="convertArea()">Convert</button>
+
+        <p id="convResult"></p>
+    </div>
+</div>
+
+<!-- ========================================================= -->
+<!--         CALCULATOR 4 : UNEVEN / IRREGULAR AREA            -->
+<!-- ========================================================= -->
+
+<h3>4️⃣ Uneven Area Calculator</h3>
+
+<div class="calc-row">
+    <!-- TRIANGLE USING HERON'S FORMULA -->
+    <div class="calculator">
+        <h4>🔺 Triangle (3 sides)</h4>
+
+        <label>Side A (ft)</label>
+        <input type="number" id="tA">
+
+        <label>Side B (ft)</label>
+        <input type="number" id="tB">
+
+        <label>Side C (ft)</label>
+        <input type="number" id="tC">
+
+        <button onclick="calcTriangle()">Calculate Triangle Area</button>
+
+        <p id="triResult"></p>
+    </div>
+
+    <!-- IRREGULAR QUADRILATERAL (APPROXIMATE METHOD) -->
+    <div class="calculator">
+        <h4>🔷 Irregular Quadrilateral (Approx)</h4>
+
+        <label>Side 1 (ft)</label>
+        <input type="number" id="q1">
+
+        <label>Opposite Side 1 (ft)</label>
+        <input type="number" id="q2">
+
+        <label>Side 2 (ft)</label>
+        <input type="number" id="q3">
+
+        <label>Opposite Side 2 (ft)</label>
+        <input type="number" id="q4">
+
+        <button onclick="calcQuad()">Calculate Approx Area</button>
+
+        <p id="quadResult"></p>
+    </div>
+</div>
+
+<!-- ========================================================= -->
+<!--                      JAVASCRIPT                           -->
+<!-- ========================================================= -->
+
+<script>
+/*
+  BASE CONVERSION TABLE
+  All units are converted THROUGH square feet
+  This ensures mathematical consistency
+*/
+const toSqft = {
+    sqft: 1,
+    sqm: 10.764,        // 1 m² = 10.764 sq ft
+    cent: 435.6,        // 100 cent = 1 acre
+    kunta: 1089,        // 40 kunta = 1 acre
+    ankanam: 72,        // Regional unit
+    acre: 43560
+};
+
+/* Calculator 1: Feet */
+function calcFeet() {
+    let l = ftLength.value;
+    let w = ftWidth.value;
+
+    let sqft = l * w;
+
+    ftResult.innerHTML =
+        `Area:<br>
+        ${sqft.toFixed(2)} sq ft<br>
+        ${(sqft / 435.6).toFixed(2)} cent<br>
+        ${(sqft / 1089).toFixed(2)} kunta<br>
+        ${(sqft / 72).toFixed(2)} ankanam`;
+}
+
+/* Calculator 2: Meters */
+function calcMeter() {
+    let l = mLength.value;
+    let w = mWidth.value;
+
+    let sqm = l * w;
+    let sqft = sqm * 10.764;
+
+    mResult.innerHTML =
+        `Area:<br>
+        ${sqm.toFixed(2)} sq m<br>
+        ${sqft.toFixed(2)} sq ft<br>
+        ${(sqft / 435.6).toFixed(2)} cent`;
+}
+
+/* Calculator 3: Unit Conversion */
+function convertArea() {
+    let value = convValue.value;
+    let from = fromUnit.value;
+    let to = toUnit.value;
+
+    let sqft = value * toSqft[from];
+    let result = sqft / toSqft[to];
+
+    convResult.innerHTML = `Result: ${result.toFixed(4)} ${to}`;
+}
+
+/* Calculator 4a: Triangle (Heron's Formula) */
+function calcTriangle() {
+    let a = parseFloat(tA.value);
+    let b = parseFloat(tB.value);
+    let c = parseFloat(tC.value);
+
+    if (a + b <= c || a + c <= b || b + c <= a) {
+        triResult.innerHTML = "Invalid triangle sides.";
+        return;
+    }
+
+    let s = (a + b + c) / 2;
+    let area = Math.sqrt(s * (s - a) * (s - b) * (s - c));
+
+    triResult.innerHTML =
+        `Area:<br>
+        ${area.toFixed(2)} sq ft<br>
+        ${(area / 435.6).toFixed(2)} cent<br>
+        ${(area / 1089).toFixed(2)} kunta`;
+}
+
+/* Calculator 4b: Irregular Quadrilateral (Approx) */
+function calcQuad() {
+    let a = parseFloat(q1.value);
+    let b = parseFloat(q2.value);
+    let c = parseFloat(q3.value);
+    let d = parseFloat(q4.value);
+
+    let avg1 = (a + b) / 2;
+    let avg2 = (c + d) / 2;
+    let area = avg1 * avg2;
+
+    quadResult.innerHTML =
+        `Approx Area:<br>
+        ${area.toFixed(2)} sq ft<br>
+        ${(area / 435.6).toFixed(2)} cent<br>
+        ${(area / 1089).toFixed(2)} kunta<br>
+        <small>(Approximate method)</small>`;
+}
+</script>
+
+</body>
+</html>
